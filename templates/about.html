@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block nav_class %}navbar-dark bg-transparent position-absolute{% endblock %}
+
+{% block public_content %}
+
+<style>
+    .about-hero {
+        min-height: 55vh;
+        background: linear-gradient(135deg, #2D2B55 0%, #4A3D8A 60%, #6C5CE7 100%);
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 100px 0 60px;
+    }
+    .about-hero::before {
+        content: '';
+        position: absolute;
+        top: -100px; right: -100px;
+        width: 450px; height: 450px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(168,159,231,0.18) 0%, transparent 70%);
+    }
+    .about-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -120px; left: -60px;
+        width: 380px; height: 380px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(240,163,192,0.12) 0%, transparent 70%);
+    }
+    .section-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #A89FE7;
+        margin-bottom: 10px;
+    }
+    .feature-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin: 5px;
+    }
+    .pill-purple  { background: #EDE9FF; color: #6C5CE7; }
+    .pill-pink    { background: #FDEEF5; color: #C05F8A; }
+    .pill-mint    { background: #E8FBF2; color: #2D8A62; }
+    .pill-sky     { background: #E5F3FF; color: #2B6CB0; }
+    .pill-peach   { background: #FFF3EC; color: #C0632B; }
+
+    .creator-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 12px 50px rgba(124, 111, 205, 0.12);
+        overflow: hidden;
+    }
+    .creator-header {
+        background: linear-gradient(135deg, #EDE9FF 0%, #F5F0FF 100%);
+        padding: 40px;
+        text-align: center;
+        border-bottom: 1px solid #E8E2FF;
+        position: relative;
+    }
+    .creator-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7C6FCD, #A89FE7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: white;
+        margin: 0 auto 16px;
+        box-shadow: 0 8px 25px rgba(124, 111, 205, 0.35);
+        border: 4px solid white;
+    }
+    .creator-name {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2D2B55;
+        margin-bottom: 4px;
+    }
+    .creator-role {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #7C6FCD, #A89FE7);
+        color: white;
+        padding: 5px 16px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-top: 6px;
+    }
+    .creator-body {
+        padding: 32px 40px;
+    }
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid #F5F0FF;
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-icon {
+        width: 40px; height: 40px;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+    .icon-purple { background: #EDE9FF; color: #7C6FCD; }
+    .icon-pink   { background: #FDEEF5; color: #C05F8A; }
+    .icon-mint   { background: #E8FBF2; color: #2D8A62; }
+    .info-label  { font-size: 0.75rem; color: #8585A8; font-weight: 600; margin-bottom: 2px; }
+    .info-value  { font-size: 0.95rem; color: #2D2B55; font-weight: 700; }
+
+    .mission-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 8px 40px rgba(124, 111, 205, 0.08);
+        padding: 40px;
+    }
+    .highlight-box {
+        background: linear-gradient(135deg, #F7F5FF, #EDE9FF);
+        border-left: 4px solid #7C6FCD;
+        border-radius: 0 16px 16px 0;
+        padding: 20px 24px;
+        margin: 20px 0;
+    }
+    .tech-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin: 4px;
+        border: 1.5px solid;
+    }
+    .tech-django  { background: #E8FBF2; color: #2D8A62; border-color: #A8E6CF; }
+    .tech-python  { background: #EDE9FF; color: #7C6FCD; border-color: #A89FE7; }
+    .tech-ai      { background: #FDEEF5; color: #C05F8A; border-color: #F0A3C0; }
+    .tech-sql     { background: #E5F3FF; color: #2B6CB0; border-color: #B3D9FF; }
+    .tech-html    { background: #FFF3EC; color: #C0632B; border-color: #FFCBA4; }
+
+    .stat-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+    }
+    .stat-strip-item {
+        text-align: center;
+        padding: 20px 10px;
+        border-radius: 16px;
+    }
+    .stat-strip-item .num {
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+    .stat-strip-item .lbl {
+        font-size: 0.75rem;
+        font-weight: 600;
+        opacity: 0.8;
+    }
+</style>
+
+<!-- Hero -->
+<div class="about-hero">
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="text-center text-white">
+            <div class="section-label">✈️ About the Project</div>
+            <h1 class="display-4 fw-bold mb-3">
+                Built with <span style="color: #F0A3C0;">❤️</span> & AI
+            </h1>
+            <p class="lead opacity-75 mx-auto" style="max-width: 560px;">
+                A smart travel planning application powered by Google Gemini AI — crafting personalized itineraries in seconds.
+            </p>
+            <div class="mt-4">
+                <span class="feature-pill pill-purple"><i class="bi bi-robot"></i> Gemini AI</span>
+                <span class="feature-pill pill-pink"><i class="bi bi-globe2"></i> Django</span>
+                <span class="feature-pill pill-mint"><i class="bi bi-lightning-charge"></i> Real-time Plans</span>
+                <span class="feature-pill pill-sky"><i class="bi bi-shield-check"></i> Secure Auth</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container py-5">
+    <div class="row g-4 align-items-start">
+
+        <!-- Creator Card -->
+        <div class="col-lg-4">
+            <div class="creator-card">
+                <div class="creator-header">
+                    <div class="creator-avatar">I</div>
+                    <div class="creator-name">Iqra Shahzad</div>
+                    <div class="creator-role">
+                        <i class="bi bi-code-slash"></i> Software Engineer
+                    </div>
+                </div>
+                <div class="creator-body">
+                    <div class="info-item">
+                        <div class="info-icon icon-purple">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Full Name</div>
+                            <div class="info-value">Iqra Shahzad</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon icon-pink">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Email Address</div>
+                            <div class="info-value" style="font-size: 0.85rem;">
+                                <a href="mailto:Iqrashahzaad22@gmail.com" style="color: #C05F8A; text-decoration: none;">
+                                    Iqrashahzaad22@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon icon-mint">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Profession</div>
+                            <div class="info-value">Software Engineer</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon icon-purple">
+                            <i class="bi bi-cpu-fill"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Specialization</div>
+                            <div class="info-value">AI & Web Development</div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Stack -->
+                    <div class="mt-4">
+                        <div class="info-label mb-2" style="color: #7C6FCD;">Tech Stack</div>
+                        <div>
+                            <span class="tech-badge tech-python"><i class="bi bi-filetype-py"></i> Python</span>
+                            <span class="tech-badge tech-django"><i class="bi bi-server"></i> Django</span>
+                            <span class="tech-badge tech-ai"><i class="bi bi-robot"></i> Gemini AI</span>
+                            <span class="tech-badge tech-sql"><i class="bi bi-database"></i> SQLite</span>
+                            <span class="tech-badge tech-html"><i class="bi bi-code-slash"></i> HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Info -->
+        <div class="col-lg-8">
+            <div class="mission-card mb-4">
+                <div class="section-label mb-2">🎯 Our Mission</div>
+                <h2 class="fw-bold mb-3" style="color: #2D2B55; font-size: 1.6rem;">
+                    Revolutionizing How You Travel
+                </h2>
+                <p style="color: #5A5880; line-height: 1.85; font-size: 1rem;">
+                    The <strong style="color: #7C6FCD;">AI Travel Planner</strong> is built to eliminate hours of tedious research. 
+                    By leveraging <strong style="color: #C05F8A;">Google Gemini AI</strong>, we generate complete, highly personalized travel itineraries — 
+                    daily plans, hotel picks, dining suggestions, and budget breakdowns — all in seconds.
+                </p>
+
+                <div class="highlight-box">
+                    <div style="font-weight: 700; color: #2D2B55; margin-bottom: 6px;">
+                        <i class="bi bi-lightbulb-fill" style="color: #7C6FCD;"></i> The Vision
+                    </div>
+                    <p style="color: #5A5880; margin: 0; font-size: 0.95rem; line-height: 1.75;">
+                        Whether you dream of beaches, mountains, or city adventures — our AI understands your <em>unique preferences</em>, 
+                        adapts to your <em>budget</em>, and builds the <em>perfect journey</em> just for you.
+                    </p>
+                </div>
+
+                <p style="color: #5A5880; line-height: 1.85; font-size: 0.97rem;">
+                    From the moment you enter your destination to the time you receive your itinerary, the entire experience is 
+                    designed to be seamless, intelligent, and inspiring. No more endless browser tabs — just one smart plan.
+                </p>
+
+                <!-- Stats Strip -->
+                <div class="stat-strip">
+                    <div class="stat-strip-item" style="background: linear-gradient(135deg, #EDE9FF, #DDD6FF);">
+                        <div class="num" style="color: #7C6FCD;">AI</div>
+                        <div class="lbl" style="color: #7C6FCD;">Powered Plans</div>
+                    </div>
+                    <div class="stat-strip-item" style="background: linear-gradient(135deg, #FDEEF5, #FBCFE8);">
+                        <div class="num" style="color: #C05F8A;">⚡</div>
+                        <div class="lbl" style="color: #C05F8A;">Instant Results</div>
+                    </div>
+                    <div class="stat-strip-item" style="background: linear-gradient(135deg, #E8FBF2, #D1FAE5);">
+                        <div class="num" style="color: #2D8A62;">100%</div>
+                        <div class="lbl" style="color: #2D8A62;">Personalized</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How it Works -->
+            <div class="mission-card">
+                <div class="section-label mb-3">⚙️ How It Works</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: #F7F5FF; border-radius: 14px;">
+                            <div style="width: 42px; height: 42px; background: #EDE9FF; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7C6FCD; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">1</div>
+                            <div>
+                                <div style="font-weight: 700; color: #2D2B55; margin-bottom: 4px;">Enter Details</div>
+                                <div style="font-size: 0.85rem; color: #8585A8;">Share your destination, budget, days & interests.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: #FDEEF5; border-radius: 14px;">
+                            <div style="width: 42px; height: 42px; background: #FBD0E6; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #C05F8A; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">2</div>
+                            <div>
+                                <div style="font-weight: 700; color: #2D2B55; margin-bottom: 4px;">AI Generates Plan</div>
+                                <div style="font-size: 0.85rem; color: #8585A8;">Gemini AI crafts a tailored day-by-day itinerary.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: #E8FBF2; border-radius: 14px;">
+                            <div style="width: 42px; height: 42px; background: #D1FAE5; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #2D8A62; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">3</div>
+                            <div>
+                                <div style="font-weight: 700; color: #2D2B55; margin-bottom: 4px;">Review & Save</div>
+                                <div style="font-size: 0.85rem; color: #8585A8;">View your plan, save it to your history, or print it.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: #E5F3FF; border-radius: 14px;">
+                            <div style="width: 42px; height: 42px; background: #BFDBFE; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #2B6CB0; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">4</div>
+                            <div>
+                                <div style="font-weight: 700; color: #2D2B55; margin-bottom: 4px;">Travel & Enjoy!</div>
+                                <div style="font-size: 0.85rem; color: #8585A8;">Pack your bags and follow your smart AI plan.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

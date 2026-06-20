@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Plan Your New Trip{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm p-4 mx-auto" style="max-width: 800px;">
+    <div class="text-center mb-5 mt-3">
+        <h3 class="fw-bold">Tell us your preferences and let AI create the perfect plan for you.</h3>
+    </div>
+    
+    <form method="post" action="{% url 'planner_form' %}">
+        {% csrf_token %}
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <label class="form-label fw-medium text-muted">Destination</label>
+                <input type="text" name="destination" class="form-control form-control-lg" placeholder="Enter city or country" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium text-muted">Budget (USD)</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted border-secondary-subtle">$</span>
+                    <input type="number" name="budget" class="form-control form-control-lg border-start-0 ps-0" placeholder="Enter your budget" required min="100">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium text-muted">Number of Days</label>
+                <select name="days" class="form-select form-select-lg" required>
+                    <option value="" selected disabled>Select days</option>
+                    <option value="1">1 Day</option>
+                    <option value="2">2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="4">4 Days</option>
+                    <option value="5">5 Days</option>
+                    <option value="7">1 Week</option>
+                    <option value="10">10 Days</option>
+                    <option value="14">2 Weeks</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium text-muted">Travel Interests</label>
+                <input type="text" name="interests" class="form-control form-control-lg" placeholder="e.g. Adventure, Food, History" required>
+            </div>
+        </div>
+        
+        <!-- Predefined quick tags for interests (Optional UI enhancement) -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="interest-tags">
+            <span class="badge rounded-pill border border-primary text-primary px-3 py-2" style="cursor: pointer;">Adventure</span>
+            <span class="badge rounded-pill border border-primary text-primary px-3 py-2" style="cursor: pointer;">Beach</span>
+            <span class="badge rounded-pill border border-primary text-primary px-3 py-2" style="cursor: pointer;">History</span>
+            <span class="badge rounded-pill border border-primary text-primary px-3 py-2" style="cursor: pointer;">Food</span>
+            <span class="badge rounded-pill border border-primary text-primary px-3 py-2" style="cursor: pointer;">Nature</span>
+            <span class="badge rounded-pill border border-primary text-primary px-3 py-2" style="cursor: pointer;">Culture</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold py-3 shadow" id="generate-btn">
+            Generate My Travel Plan <i class="bi bi-magic ms-2"></i>
+        </button>
+        
+        <div id="loading" class="text-center mt-4 d-none">
+            <div class="spinner-border text-primary mb-2" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted fw-medium">AI is crafting your perfect itinerary. Please wait...</p>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputInterests = document.querySelector('input[name="interests"]');
+        const tags = document.querySelectorAll('#interest-tags span');
+        
+        tags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                let currentVal = inputInterests.value;
+                let text = this.innerText;
+                if (!currentVal.includes(text)) {
+                    inputInterests.value = currentVal ? currentVal + ', ' + text : text;
+                }
+            });
+        });
+        
+        const form = document.querySelector('form');
+        const generateBtn = document.getElementById('generate-btn');
+        const loading = document.getElementById('loading');
+        
+        form.addEventListener('submit', function() {
+            generateBtn.classList.add('d-none');
+            loading.classList.remove('d-none');
+        });
+    });
+</script>
+{% endblock %}

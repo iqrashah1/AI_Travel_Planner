@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}My Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(108, 92, 231, 0.1);
+        overflow: hidden;
+    }
+    .profile-header {
+        background: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+    }
+    .profile-avatar-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+    .profile-avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 4px solid rgba(255,255,255,0.8);
+        object-fit: cover;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .profile-avatar-initials {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 4px solid rgba(255,255,255,0.8);
+        background: rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .change-photo-btn {
+        position: absolute;
+        bottom: 2px;
+        right: 2px;
+        width: 34px;
+        height: 34px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        transition: all 0.3s;
+        border: 2px solid #6C5CE7;
+    }
+    .change-photo-btn:hover {
+        transform: scale(1.1);
+        background: #6C5CE7;
+        color: white;
+    }
+    .change-photo-btn i {
+        font-size: 0.85rem;
+        color: #6C5CE7;
+    }
+    .change-photo-btn:hover i {
+        color: white;
+    }
+    .delete-photo-btn {
+        position: absolute;
+        bottom: 2px;
+        left: 2px;
+        width: 34px;
+        height: 34px;
+        background: #FDEEF5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        transition: all 0.3s;
+        border: 2px solid #C05F8A;
+        color: #C05F8A;
+    }
+    .delete-photo-btn:hover {
+        transform: scale(1.1);
+        background: #C05F8A;
+        color: white;
+    }
+    .delete-photo-btn i {
+        font-size: 0.85rem;
+    }
+    .profile-name {
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    .profile-username {
+        color: rgba(255,255,255,0.75);
+        font-size: 0.9rem;
+    }
+    .profile-body {
+        padding: 35px;
+    }
+    .form-section-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6C5CE7;
+        margin-bottom: 18px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    .profile-input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+    .profile-input-group label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #64748b;
+        margin-bottom: 6px;
+        display: block;
+    }
+    .profile-input-group .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #a0aec0;
+        font-size: 1rem;
+        margin-top: 12px;
+    }
+    .profile-input-group input,
+    .profile-input-group textarea {
+        width: 100%;
+        padding: 12px 14px 12px 40px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        color: #334155;
+        transition: all 0.3s;
+        background: #fafbff;
+    }
+    .profile-input-group textarea {
+        padding-left: 14px;
+        resize: none;
+        height: 90px;
+    }
+    .profile-input-group input:focus,
+    .profile-input-group textarea:focus {
+        border-color: #6C5CE7;
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        outline: none;
+        background: white;
+    }
+    .save-btn {
+        background: linear-gradient(135deg, #6C5CE7, #a29bfe);
+        color: white;
+        border: none;
+        padding: 13px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        width: 100%;
+    }
+    .save-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+    }
+    .success-toast {
+        display: none;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #6C5CE7;
+        color: white;
+        padding: 14px 22px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(108,92,231,0.3);
+        z-index: 9999;
+        font-weight: 600;
+        animation: slideIn 0.4s ease;
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .stats-bar {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    .stat-item {
+        text-align: center;
+        color: rgba(255,255,255,0.9);
+    }
+    .stat-item .stat-num {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+    .stat-item .stat-label {
+        font-size: 0.72rem;
+        opacity: 0.75;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if messages %}
+<div id="successToast" class="success-toast">
+    <i class="bi bi-check-circle-fill me-2"></i>Profile updated successfully!
+</div>
+{% endif %}
+
+<div class="row justify-content-center">
+    <div class="col-xl-9 col-lg-10">
+        <div class="profile-card">
+            <form method="post" action="{% url 'profile' %}" enctype="multipart/form-data" id="profileForm">
+                {% csrf_token %}
+                <input type="file" id="profile_pic_upload" name="profile_picture" style="display: none;" accept="image/*">
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar-wrapper">
+                        {% if profile.profile_picture %}
+                            <img src="{{ profile.profile_picture.url }}" alt="Profile" class="profile-avatar">
+                            <button type="submit" name="delete_picture" value="1" class="delete-photo-btn" title="Delete photo" onclick="return confirm('Are you sure you want to delete your profile picture?');">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        {% else %}
+                            <div class="profile-avatar-initials">
+                                {{ request.user.username|make_list|first|upper }}
+                            </div>
+                        {% endif %}
+                        <label for="profile_pic_upload" class="change-photo-btn" title="Change photo">
+                            <i class="bi bi-camera-fill"></i>
+                        </label>
+                    </div>
+                    <div class="profile-name">
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </div>
+                    <div class="profile-username">@{{ request.user.username }}</div>
+                    <div class="stats-bar mt-3">
+                        <div class="stat-item">
+                            <div class="stat-num">{{ total_trips|default:"0" }}</div>
+                            <div class="stat-label">Trips Planned</div>
+                        </div>
+                        {% if profile.age %}
+                        <div class="stat-item">
+                            <div class="stat-num">{{ profile.age }}</div>
+                            <div class="stat-label">Age</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Profile Body -->
+                <div class="profile-body">
+                    <!-- Personal Information -->
+                    <p class="form-section-title"><i class="bi bi-person me-2"></i>Personal Information</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="profile-input-group">
+                                <label>First Name</label>
+                                <i class="bi bi-person input-icon"></i>
+                                <input type="text" name="first_name" value="{{ request.user.first_name }}" placeholder="Enter first name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="profile-input-group">
+                                <label>Last Name</label>
+                                <i class="bi bi-person input-icon"></i>
+                                <input type="text" name="last_name" value="{{ request.user.last_name }}" placeholder="Enter last name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="profile-input-group">
+                                <label>Email Address</label>
+                                <i class="bi bi-envelope input-icon"></i>
+                                <input type="email" name="email" value="{{ request.user.email }}" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="profile-input-group">
+                                <label>Age</label>
+                                <i class="bi bi-calendar2 input-icon"></i>
+                                <input type="number" name="age" value="{{ profile.age|default:'' }}" placeholder="Your age" min="1" max="120">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio -->
+                    <p class="form-section-title"><i class="bi bi-chat-quote me-2"></i>About Me</p>
+                    <div class="profile-input-group mb-4">
+                        <label>Bio</label>
+                        <textarea name="bio" placeholder="Travel enthusiast | Adventure seeker | Explorer...">{{ profile.bio|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Save Button -->
+                    <button type="submit" class="save-btn">
+                        <i class="bi bi-check2-circle me-2"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-submit form when a new photo is selected
+    document.getElementById('profile_pic_upload').addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            // Show preview before submit
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Submit the form to save the new picture
+                document.getElementById('profileForm').submit();
+            };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    // Show success toast if messages exist
+    const toast = document.getElementById('successToast');
+    if (toast) {
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.5s';
+            setTimeout(() => toast.style.display = 'none', 500);
+        }, 3000);
+    }
+</script>
+{% endblock %}

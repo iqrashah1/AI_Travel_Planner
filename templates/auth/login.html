@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block public_content %}
+<div class="hero-section" style="min-height: 100vh; background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(30, 27, 75, 0.8)), url('{% static 'images/login_bg.png' %}') center/cover no-repeat;">
+    <div class="container hero-content d-flex justify-content-center align-items-center h-100">
+        <div class="card p-5 shadow-lg border-0" style="max-width: 400px; width: 100%; background: rgba(255, 255, 255, 0.95); color: #333;">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-dark mb-2">Welcome Back!</h3>
+                <p class="text-muted">Login to continue your travel planning journey.</p>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                {% if form.errors %}
+                    <div class="alert alert-danger p-2 small">Invalid username or password.</div>
+                {% endif %}
+                <div class="mb-3">
+                    <label class="form-label text-dark fw-medium">Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-dark fw-medium d-flex justify-content-between">
+                        Password
+                    </label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-bold">Login</button>
+            </form>
+            <div class="text-center mt-4">
+                <small class="text-muted">Don't have an account? <a href="{% url 'register' %}" class="text-primary text-decoration-none fw-bold">Register</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

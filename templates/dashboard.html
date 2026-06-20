@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<p class="text-muted mb-4">Welcome back, <strong>{{ request.user.username }}</strong>! Here's what's happening with your travels.</p>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 bg-white border-0 shadow-sm p-4 text-center card-hover">
+            <h1 class="display-4 fw-bold text-primary">{{ total_trips }}</h1>
+            <p class="text-muted mb-0 fw-medium">Total Trips Planned</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 bg-white border-0 shadow-sm p-4 text-center card-hover">
+            <h1 class="display-4 fw-bold text-success">${{ total_budget|default:"0" }}</h1>
+            <p class="text-muted mb-0 fw-medium">Total Budget Estimated</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 bg-primary text-white border-0 shadow-sm p-4 text-center card-hover d-flex justify-content-center align-items-center">
+            <i class="bi bi-plus-circle display-4 mb-2"></i>
+            <a href="{% url 'planner_form' %}" class="stretched-link text-white text-decoration-none fw-bold fs-5">Plan New Trip</a>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold m-0">Recent Trips</h4>
+    <a href="{% url 'history' %}" class="text-primary text-decoration-none fw-medium">View All <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="row">
+    {% for plan in recent_plans %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm card-hover">
+            <!-- Image based on destination name -->
+            <img src="https://loremflickr.com/600/400/{{ plan.destination|urlencode }},landscape,travel/all" class="card-img-top" alt="{{ plan.destination }}" style="height: 200px; object-fit: cover;">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold">{{ plan.destination }}</h5>
+                <p class="card-text text-muted small mb-3">
+                    <i class="bi bi-calendar3 me-1"></i> {{ plan.days }} Days Trip<br>
+                    <i class="bi bi-wallet2 me-1"></i> ${{ plan.budget }}<br>
+                    <i class="bi bi-clock me-1"></i> {{ plan.created_at|date:"d M Y" }}
+                </p>
+                <a href="{% url 'result' plan.id %}" class="btn btn-outline-primary w-100 rounded-pill">View Plan</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <div class="text-muted mb-3"><i class="bi bi-journal-x display-1"></i></div>
+        <h5 class="text-muted">No trips planned yet.</h5>
+        <a href="{% url 'planner_form' %}" class="btn btn-primary rounded-pill px-4 mt-2">Create Your First Plan</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,302 @@
+/* =====================================================
+   AI Travel Planner — Pastel Color Theme
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Pastel Primary Palette */
+    --primary-color: #7C6FCD;       /* Soft Lavender Purple */
+    --primary-light: #A89FE7;       /* Light Lavender */
+    --primary-pale: #EDE9FF;        /* Very Pale Lavender */
+    --secondary-color: #2D2B55;     /* Deep Navy (sidebar) */
+    --accent-pink: #F0A3C0;         /* Pastel Pink */
+    --accent-peach: #FFCBA4;        /* Pastel Peach */
+    --accent-mint: #A8E6CF;         /* Pastel Mint */
+    --accent-sky: #B3D9FF;          /* Pastel Sky Blue */
+    --accent-yellow: #E8E2FF;       /* Soft Lilac (removed yellow) */
+    --text-color: #3D3A5C;          /* Deep Lavender Text */
+    --text-muted: #8585A8;          /* Muted Purple-Grey */
+    --light-bg: #F7F5FF;            /* Pale Lavender Background */
+    --card-bg: #FFFFFF;
+    --border-color: #E8E2FF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background: linear-gradient(135deg, #F7F5FF 0%, #F0EEFF 25%, #E8F5FF 50%, #FDF0F5 75%, #F0FBF6 100%) !important;
+    background-attachment: fixed !important;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+#wrapper {
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px;
+    background: linear-gradient(180deg, #2D2B55 0%, #1E1C40 100%);
+    transition: margin .25s ease-out;
+    box-shadow: 4px 0 20px rgba(124, 111, 205, 0.15);
+}
+
+.sidebar-heading {
+    padding: 1.5rem 1.5rem 1rem;
+    font-size: 1.15rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 0.5rem;
+}
+
+.list-group-item {
+    border: none;
+    padding: 13px 24px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    opacity: 0.65;
+    transition: all 0.3s;
+    border-left: 3px solid transparent;
+    letter-spacing: 0.01em;
+}
+
+.list-group-item:hover,
+.list-group-item.active {
+    opacity: 1;
+    background: linear-gradient(90deg, rgba(168,159,231,0.15), transparent) !important;
+    border-left: 3px solid var(--primary-light);
+    color: white !important;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+    background-color: var(--light-bg);
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper { margin-left: 0; }
+    #page-content-wrapper { min-width: 0; width: 100%; }
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary   { background-color: var(--primary-color) !important; }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    border: none;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(124, 111, 205, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #6A5DC0, var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(124, 111, 205, 0.4);
+    color: white;
+}
+
+.btn-primary:active,
+.btn-primary.active {
+    background: linear-gradient(135deg, #4A3D8A, #3B3875) !important;
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(124, 111, 205, 0.5) !important;
+    color: white !important;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   CARDS
+   ===================================================== */
+.card {
+    border: none;
+    border-radius: 18px;
+    background: var(--card-bg);
+    box-shadow: 0 4px 24px rgba(124, 111, 205, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(124, 111, 205, 0.14);
+}
+
+/* =====================================================
+   FORM INPUTS
+   ===================================================== */
+.form-control,
+.form-select {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: #FDFCFF;
+    color: var(--text-color);
+    transition: all 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(168, 159, 231, 0.2);
+    outline: none;
+    background: white;
+}
+
+/* =====================================================
+   HERO (Public pages)
+   ===================================================== */
+.hero-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2D2B55 0%, #3B3875 50%, #4A3D8A 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+    position: relative;
+}
+
+/* =====================================================
+   PASTEL BADGES & TAGS
+   ===================================================== */
+.badge-pastel-purple {
+    background: var(--primary-pale);
+    color: var(--primary-color);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-pastel-pink {
+    background: #FDEEF5;
+    color: #C05F8A;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-pastel-mint {
+    background: #E8FBF2;
+    color: #2D8A62;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-pastel-sky {
+    background: #E5F3FF;
+    color: #2B6CB0;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* =====================================================
+   STAT CARDS (Dashboard)
+   ===================================================== */
+.stat-card-purple {
+    background: linear-gradient(135deg, #EDE9FF, #DDD6FF);
+    border-radius: 16px;
+    padding: 22px;
+}
+.stat-card-pink {
+    background: linear-gradient(135deg, #FDEEF5, #FBCFE8);
+    border-radius: 16px;
+    padding: 22px;
+}
+.stat-card-mint {
+    background: linear-gradient(135deg, #E8FBF2, #D1FAE5);
+    border-radius: 16px;
+    padding: 22px;
+}
+.stat-card-sky {
+    background: linear-gradient(135deg, #E5F3FF, #BFDBFE);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+/* =====================================================
+   MARKDOWN / ITINERARY CONTENT
+   ===================================================== */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.markdown-body h2 {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.markdown-body ul { padding-left: 1.5rem; }
+.markdown-body li { margin-bottom: 0.5rem; }
+
+/* =====================================================
+   NAVBAR (Public)
+   ===================================================== */
+.navbar-dark .nav-link {
+    color: rgba(255,255,255,0.85) !important;
+    transition: color 0.2s;
+}
+.navbar-dark .nav-link:hover {
+    color: var(--accent-sky) !important;
+}
+
+/* =====================================================
+   UTILITY ANIMATIONS
+   ===================================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* =====================================================
+   SCROLLBAR (subtle pastel)
+   ===================================================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--light-bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary-color); }

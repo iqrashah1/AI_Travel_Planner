@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block public_content %}
+<div class="hero-section" style="min-height: 100vh; background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(30, 27, 75, 0.8)), url('{% static 'images/register_bg.png' %}') center/cover no-repeat;">
+    <div class="container hero-content d-flex justify-content-center align-items-center h-100">
+        <div class="card p-5 shadow-lg border-0" style="max-width: 450px; width: 100%; background: rgba(255, 255, 255, 0.95); color: #333;">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold text-dark mb-2">Create Your Account</h3>
+                <p class="text-muted">Join us and start planning your dream trips with AI.</p>
+            </div>
+            <form method="post" class="needs-validation">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label text-dark fw-medium">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-bold mt-3">Register</button>
+            </form>
+            <div class="text-center mt-4">
+                <small class="text-muted">Already have an account? <a href="{% url 'login' %}" class="text-primary text-decoration-none fw-bold">Login</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Add Bootstrap form-control class to input fields via script for simplicity without custom django-widget-tweaks -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let inputs = document.querySelectorAll("input");
+        inputs.forEach(input => {
+            if (input.type !== "hidden" && input.type !== "submit") {
+                input.classList.add("form-control");
+            }
+        });
+    });
+</script>
+{% endblock %}

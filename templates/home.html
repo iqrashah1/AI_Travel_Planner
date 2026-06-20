@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block public_content %}
+<section class="hero-section" style="background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 27, 75, 0.8)), url('{% static 'images/hero_bg.png' %}') center/cover no-repeat;">
+    <!-- Abstract shapes for background -->
+    <div style="position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(108,92,231,0.2) 0%, rgba(255,255,255,0) 70%);"></div>
+    <div style="position: absolute; bottom: -150px; left: -50px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(129,140,248,0.1) 0%, rgba(255,255,255,0) 70%);"></div>
+    
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start">
+                <span class="badge bg-primary bg-opacity-25 text-white rounded-pill px-3 py-2 mb-4 border border-light border-opacity-25">
+                    <i class="bi bi-stars"></i> Powered by AI
+                </span>
+                <h1 class="display-3 fw-bold mb-4" style="line-height: 1.2;">
+                    Plan Smarter.<br>
+                    <span class="text-primary" style="color: #A5B4FC !important;">Travel Better.</span>
+                </h1>
+                <p class="lead mb-5 opacity-75 pe-lg-5">
+                    Let Artificial Intelligence create the perfect personalized travel plan for your next adventure in seconds. Just tell us where you want to go.
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg">Start Planning</a>
+                    <a href="{% url 'features' %}" class="btn btn-outline-light btn-lg rounded-pill px-5">Explore Features</a>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <!-- A placeholder for the hero image -->
+                <div class="p-4 bg-white bg-opacity-10 rounded-4 border border-white border-opacity-25 shadow-lg" style="backdrop-filter: blur(10px);">
+                    <div class="bg-white rounded-3 p-4 text-dark shadow-sm">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-geo-alt-fill text-primary fs-4 me-2"></i>
+                            <h5 class="m-0 fw-bold">Paris, France</h5>
+                        </div>
+                        <p class="text-muted small mb-3">4 Days Trip • $1,500 Budget</p>
+                        <div class="border-start border-primary border-3 ps-3 py-1 mb-2">
+                            <strong>Day 1: Arrival in Paris</strong><br>
+                            <small class="text-muted">Visit Eiffel Tower & Seine River Cruise</small>
+                        </div>
+                        <div class="border-start border-primary border-3 ps-3 py-1 mb-2">
+                            <strong>Day 2: City Exploration</strong><br>
+                            <small class="text-muted">Louvre Museum & Notre-Dame</small>
+                        </div>
+                        <div class="border-start border-primary border-3 ps-3 py-1 mb-0">
+                            <strong>Day 3: Culinary Experience</strong><br>
+                            <small class="text-muted">Montmartre food tour & wine tasting</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
